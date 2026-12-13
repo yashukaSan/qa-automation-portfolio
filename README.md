@@ -1,1 +1,1 @@
-"# QA Automation Portfolio" 
+# QA Automation Portfolio
