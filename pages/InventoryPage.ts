@@ -8,7 +8,7 @@ export class InventoryPage{
 
     constructor(private readonly page: Page){
         this.items = page.getByTestId('inventory-item');
-        this.cartBadge = page.getByTestId('shopping-cart-link')
+        this.cartBadge = page.getByTestId('shopping-cart-badge')
         this.cartLink = page.getByTestId('shopping-cart-link')
         this.sortDropdown = page.getByTestId('product-sort-container');
     }

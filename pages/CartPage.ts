@@ -5,7 +5,7 @@ export class CartPage{
     readonly checkoutBtn: Locator;
 
     constructor(page: Page){
-        this.items = page.getByTestId('inventory-items');
+        this.items = page.getByTestId('inventory-item');
         this.checkoutBtn = page.getByTestId('checkout');
     }
 }
