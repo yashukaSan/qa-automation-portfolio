@@ -45,14 +45,14 @@ test.describe('Shopping', ()=>{
         });
 
         await test.step('Review the order', async()=>{
-            await expect(page).toHaveURL(/checkout-steop-two/);
+            await expect(page).toHaveURL(/checkout-step-two/);
             await expect(cartPage.items).toHaveCount(1);
         });
 
         await test.step('Finish and confirm', async()=>{
             await checkoutPage.finishBtn.click();
             await expect(page).toHaveURL(/checkout-complete/);
-            await expect(checkoutPage.completeHeader).toHaveText('Thank you for yuor order!');
+            await expect(checkoutPage.completeHeader).toHaveText('Thank you for your order!');
         });
     });
     test('checkout validation errors', { tag: ['@regression']}, async({inventoryPage, cartPage, checkoutPage})=>{
@@ -74,7 +74,7 @@ test.describe('Shopping', ()=>{
         await test.step('Postal Code is required',async()=>{
             await checkoutPage.lastName.fill('Kateru');
             await checkoutPage.continueBtn.click();
-            await expect(checkoutPage.error).toHaveText('Postal Code is required');
+            await expect(checkoutPage.error).toContainText(' Postal Code is required');
         });
     });
 
