@@ -6,6 +6,6 @@ export class CartPage{
 
     constructor(page: Page){
         this.items = page.getByTestId('inventory-items');
-        this.checkoutBtn = page.getByTestId('cbeckout');
+        this.checkoutBtn = page.getByTestId('checkout');
     }
 }
