@@ -13,9 +13,8 @@ test.describe('SauceDemo smoke', ()=>{
         await expect(page).not.toHaveURL(/inventory/);
     });
 
-    test('inventory shows 6 items', async ({ loginPage, page})=>{
-        await loginPage.login(users.standard.username, users.standard.password);
-        await expect(page.getByTestId('inventory-items')).toHaveCount(0);
+    test('inventory shows 6 items', {tag: ['@smoke']}, async ({ loggedInInventory })=>{
+        await expect(loggedInInventory.items).toHaveCount(6);
     })
 });
 
