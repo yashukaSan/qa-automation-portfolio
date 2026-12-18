@@ -1,15 +1,18 @@
 import { Page, Locator } from '@playwright/test';
+import { Header } from './components/Header';
 
 export class InventoryPage{
+    readonly header: Header;
     readonly items: Locator;
-    readonly cartBadge: Locator;
-    readonly cartLink: Locator;
-    readonly sortDropdown: Locator;
+    readonly itemNames: Locator;
+    private readonly itemPrices: Locator;
+    private readonly sortDropdown: Locator;
 
     constructor(private readonly page: Page){
+        this.header = new Header(page);
         this.items = page.getByTestId('inventory-item');
-        this.cartBadge = page.getByTestId('shopping-cart-badge')
-        this.cartLink = page.getByTestId('shopping-cart-link')
+        this.itemNames = page.getByTestId('inventory-item-name')
+        this.itemPrices = page.getByTestId('inventory-item-price')
         this.sortDropdown = page.getByTestId('product-sort-container');
     }
 
@@ -29,17 +32,12 @@ export class InventoryPage{
         await this.sortDropdown.selectOption(option);
     }
 
-    names(){
-        return this.page.getByTestId('inventory-item-name')
+    removeButton(name: string): Locator{
+        return this.item(name).getByRole('button', { name: 'Remove'});
     }
 
     async prices():Promise<number[]>{
-        const texts = await this.page.getByTestId('inventory-item-price').allTextContents();
+        const texts = await this.itemPrices.allTextContents();
         return texts.map((t)=> Number(t.replace('$','')));
-    }
-
-    async logout(){
-        await this.page.getByRole('button', { name: 'Open Menu' }).click();
-        await this.page.getByRole('link', { name: 'Logout'}).click();
     }
 }
