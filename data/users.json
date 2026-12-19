@@ -1,0 +1,11 @@
+{
+    "allowed": [
+        { "type": "standard", "username": "standard_user" },
+        { "type": "problem", "username": "problem_user" },
+        { "type": "performance glitch", "username": "performance_glitch_user" },
+        { "type": "error", "username": "error_user" }
+    ],
+    "blocked": [
+        { "type": "locked out", "username": "locked_out_user", "expectedError": "locked out" }
+    ]
+}
