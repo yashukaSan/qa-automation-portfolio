@@ -9,6 +9,9 @@ node_modules
 /playwright/.auth/
 
 .env
+.env.*
+!.env.example
+storage/
 dist/
 build/
 
