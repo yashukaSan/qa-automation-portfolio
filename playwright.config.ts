@@ -1,4 +1,17 @@
 import { defineConfig, devices } from "@playwright/test";
+import dotenv from 'dotenv';
+import path from 'path';
+import { AUTH_FILE } from './utils/paths';
+
+const testEnv = process.env.TEST_ENV ?? 'default';
+dotenv.config({ path: path.resolve(__dirname, `.env.${testEnv}`)});
+dotenv.config({ path: path.resolve(__dirname, '.env')});
+
+const browsers = [
+  {name: 'chromium', device: devices['Desktop Chrome']},
+  {name: 'firefox', device: devices['Desktop Firefox']},
+  {name: 'webkit', device: devices['Desktop Safari']},
+];
 
 export default defineConfig({
   testDir: './tests',
@@ -17,8 +30,18 @@ export default defineConfig({
     video: 'retain-on-failure',
   },
   projects: [
-    {name: 'chromium', use: {...devices['Desktop Chrome' ] } },
-    {name: 'firefox', use: { ...devices['Desktop Firefox']}},
-    {name: 'webkit', use: {...devices['Desktop Safari' ] } },
+    {name: "setup", testMatch: /.*\.setup\.ts/},
+    ... browsers.map(({ name, device})=> ({
+      name: `${name}-auth`,
+      use: { ...device, storageState: AUTH_FILE },
+      dependencies: ['setup'],
+      testIgnore: /login\.spec\.ts/,
+    })),
+
+    ...browsers.map(({name, device})=>({
+      name: `${name}-unauth`,
+      use: {...device},
+      testMatch: /login\.spec\.ts/
+    })),
   ],
 });
